@@ -1,57 +1,106 @@
-
+#include<string>
+#include <sstream>
 //======================== Them Vat Tu========================//
 VAT_TU *nhapvattu(char ma[]){
-	VAT_TU *tmp = new VAT_TU;
+	VAT_TU *tmp = new VAT_TU; // táº¡o node váº­t tÆ° táº¡m thá»i
+
+	
 	int i = 0;
 	for(i; ma[i] != '\0'; i++){
 		tmp->info.mavt[i] = ma[i];
 	}
 		tmp->info.mavt[i] = '\0';
 	
+
+	int rong;	
+	do{
+	rong = 1;
 	cout <<"Nhap ten vat tu: ";
-	cin.ignore();
-	getline(cin, tmp->info.tenvt);
-	
+	string s; getline(cin , s);
+
+	for(int i = 0; s[i] != '\0'; i++){
+		if(s[i] != ' '){
+			rong = 0;
+			break;
+		}
+	}
+
+	if(rong == 1){
+		cout << "Ten vat tu khong duoc de trong! Vui long nhap lai!" << endl;
+	}
+	else if(rong == 0){
+		tmp->info.tenvt = s;
+	}
+	} while(rong == 1);
+
+	do{
+		rong = 1;
 	cout <<"Nhap don vi tinh: ";
+	string s;
+	getline(cin, s);
+	for(int i = 0; s[i] != '\0'; i++){
+		if(s[i] != ' '){
+			rong = 0;
+			break;
+		}
+	}
+	if(rong == 1){
+		cout << "Don vi tinh khong duoc de trong! Vui long nhap lai!" << endl;
+	}
+else if(rong == 0){
+	tmp->info.dvt = s;
+}
+	}while(rong == 1);
+	
+
+	do{
+	rong = 0;
+	cout <<"Nhap so luong ton (nummber only): ";
+	float n; cin >> n;
 	cin.ignore();
-	getline(cin, tmp->info.dvt);
+	cout << endl;
+	// Ä‘Ãºng kÃ­ tá»± 0 tá»›i 9
 	
-	cout <<"Nhap so luong ton: ";
-	cin >> tmp->info.soluongton;
+	stringstream ss;
+	ss << n;
+	string s = ss.str();
 	
+	
+	
+	for(int i = 0; s[i] != '\0'; i++){
+		 if(s[i] == '.'){
+			continue;
+		}
+		if(s[i] < '0' || s[i] > '9'){
+			rong = 1;
+			break;
+		}	
+	}
+
+	if(rong == 1){
+		cout << "Du lieu nhap khong hop le! Vui long nhap lai!" << endl;
+	}
+
+	else if(rong == 0){
+		tmp->info.soluongton = n;
+	}
+
+	 } while (rong == 1);
 	
 	return tmp;
 }
 
 void chuanhoama(char ma[]){
-	int dau = 0;
-	int cuoi = 0;
-	while(ma[cuoi] != '\0'){
-		cuoi++;
-	}
-	cuoi--;
-	
-	while(dau <= cuoi && ma[dau] == ' '){
-		dau++;
-	}
-	while(cuoi >= dau && ma[cuoi] == ' '){
-		cuoi--;
-	}
-
 	int j = 0;
-	for (dau; dau <= cuoi ;dau++){
-		ma[j] = ma[dau];
-		j++;
-	}
-	ma[j] = '\0';
-	
-		j = 0;
-		while(ma[j] != '\0'){
-			if(ma[j] >= 'a' && ma[j] <= 'z'){
-				ma[j] -= 32;
-			}
+	for(int i = 0; ma[i] != '\0'; i++){
+		if( (ma[i] >= 'A' && ma[i] <= 'Z') || (ma[i] >= 'a' && ma[i] <= 'z')){
+			if(ma[i] >= 'a' && ma[i] <= 'z'){
+				ma[i] -= 32;
+			}	
+			ma[j] = ma[i];
 			j++;
 		}
+	} ma[j] = '\0';
 }
 
 	 
@@ -92,7 +141,7 @@ void themvattu(VAT_TU *&root, char ma[]){
 	else{	// co ton tai vat tu
 	int check = sosanhma(root, ma);
 		if(check == 2){
-			cout << "Ma bi trung !"; 
+			cout << "Ma bi trung !" << endl << endl; 
 			return;
 		}
 		else if(check == 1){
@@ -264,7 +313,9 @@ void HieuChinhVatTu(VAT_TU *&root, char ma[], int c){
 			cout << "Ma khong ton tai!" << endl;
 			return;}
 			
-			char mamoi[11]; cout <<"Nhap ma moi: "; cin.getline(mamoi, 11);
+			char mamoi[11]; cout <<"Nhap ma moi: "; 
+			cin.ignore();
+			cin.getline(mamoi, 11);
 			chuanhoama(mamoi); kiemtrama(mamoi);
 			
 			HieuChinhVatTu(root, ma, mamoi);
