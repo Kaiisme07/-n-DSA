@@ -3,8 +3,8 @@
 //===================Danh sach CTHD===================
 	struct cthd{
 		char mavt[11];
-		float soluong;
-		float dongia, VAT;
+		double soluong;
+		double dongia, VAT;
 	};
 	struct nodecthd{
 		cthd info;
@@ -32,7 +32,7 @@
 	struct vattu{
 		char mavt[11];
 		string tenvt, dvt;
-		float soluongton;
+		double soluongton;
 	};
 	struct nodeVT{
 		vattu info;
