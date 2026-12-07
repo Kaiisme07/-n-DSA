@@ -2,6 +2,7 @@
 using namespace std;
 #include "khai_bao_ham.h"
 #include "a.Them_Xoa_HieuChinh_VatTu.h"
+#include "b.in_ds_vattu.h"
 
 
 
@@ -22,42 +23,54 @@ int main(){
 		
 		cout << "Nhap lua chon cua ban: ";
 		cin >> lc;
+		cout << endl << endl;
 
 		switch(lc){
 			case 1:
 			cout <<"================== NHAP VAT TU ==================" << endl;
 			int c;
 			do{
-				cout << "===============" << endl;
 				cout << "1. them vat tu " << endl;
 				cout << "2. xoa vat tu " << endl;
 				cout << "3. hieu chinh vat tu " << endl;
-				cout << "0. THOAT! " << endl;
-				cout << "===============" << endl;
-
-				cout << " Nhap lua chon cua ban:"; cin >> c;
+				cout << "0. THOAT! " << endl << endl;
+				cout << " Nhap lua chon cua ban: "; cin >> c; cin.ignore();
 					switch(c){
 						case 1:{
+							int pass = 0;
 							char ma[11];
+
+							do{
 							cout <<"Nhap ma vat tu muon them: ";
-							cin.ignore();
 							cin.getline(ma, 11);
+							chuanhoama(ma);
+
+							if (kiemtrama(ma)){
+								pass = 1;
+							}
 							
+							if(pass == 0){
+								cout << "Du lieu khong hop le! Vui long nhap lai!" << endl;
+							}
+
+						}while (pass == 0);
+
 							themvattu(root, ma);
 							break;}
 
 						case 2:{
 							char ma[11];
 							cout <<"Nhap ma vat tu muon xoa: ";
-							cin.ignore(); 
-							cin.getline(ma, 11);
+							cin.getline(ma, 11); chuanhoama(ma);
 							
 							xoavattu(root, ma);
 							break;}
 						case 3:
 							char ma[11];
 							int a;
-							cout <<"Nhap ma vat tu muon hieu chinh: "; cin.ignore(); cin.getline(ma, 11);
+							cout <<"Nhap ma vat tu muon hieu chinh: "; 
+							cin.getline(ma, 11);
+							chuanhoama(ma);
 							cout << endl;
 							cout << "================" << endl;
 							cout << "1. sua ma vat tu" << endl;
